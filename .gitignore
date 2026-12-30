@@ -1,0 +1,34 @@
+# Local files and device outputs
+.env
+.env.*
+*.key
+*.pem
+*.log
+*.bin
+*.elf
+*.map
+*.zip
+*.bak
+*.dump
+*.nvs
+*.docx
+*.doc
+secrets.*
+credentials.*
+build/
+backups/
+tmp/
+output/
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Regenerated CAD files
+/hardware/P04/source/*.json
+!/hardware/P04/source/尺寸.json
+/hardware/P04/source/*.3mf
+/hardware/P04/source/0*/

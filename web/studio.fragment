@@ -1,0 +1,45 @@
+<dialog id="studio" aria-labelledby="studioTitle">
+ <div class="studioHead">
+  <h2 id="studioTitle">画一条鱼</h2>
+  <button id="discard" aria-label="取消并关闭" title="取消并关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div class="workshop">
+  <section class="paper" aria-label="像素画布">
+   <div class="brushes" role="group" aria-label="绘图工具">
+    <button data-tool="pencil" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m14 6 4 4M4 16 17 3l4 4L8 20l-5 1z"/></svg>画笔</button>
+    <button data-tool="fill" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m4 3 8 8m-9 2 9-9 8 8-9 9H9zM6 15h11"/><path d="M20 16q-4 5 0 5t0-5" fill="currentColor"/></svg>填色</button>
+    <button data-tool="erase" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 14 11-11 7 7-10 10H8zM8 9l7 7m-5 4h11"/></svg>橡皮</button>
+    <button data-tool="pick" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m13 6 4-4 5 5-4 4M10 5l9 9M12 8 4 16l-1 5 5-1 8-8"/></svg>取色</button>
+    <div class="history">
+     <button id="undo" title="撤销 (Ctrl+Z)" aria-label="撤销"><svg viewBox="0 0 24 24"><path d="M9 6 4 11l5 5m-5-5h10q7 0 7 8"/></svg></button>
+     <button id="redo" title="重做 (Ctrl+Y)" aria-label="重做"><svg viewBox="0 0 24 24"><path d="m15 6 5 5-5 5m5-5H10q-7 0-7 8"/></svg></button>
+    </div>
+   </div>
+   <canvas id="artBoard" width="750" height="420" aria-label="25 列 14 行像素画布，左边画尾巴，右边画鱼头" tabindex="0"></canvas>
+   <div class="guide"><span>← 左侧 6 列摆尾</span><span>25 × 14</span><span>鱼头向右 →</span></div>
+   <div id="palette" role="group" aria-label="选择颜色">
+    <label id="moreColor" title="自选颜色"><input type="color" id="picker" aria-label="自选颜色" value="#ffe572"></label>
+   </div>
+  </section>
+  <section class="samples" aria-label="挑选小鱼与试游">
+   <div class="slots" role="group" aria-label="选择要修改的小鱼">
+    <button><canvas width="25" height="14"></canvas>主鱼</button>
+    <button><canvas width="25" height="14"></canvas>小鱼 1</button>
+    <button><canvas width="25" height="14"></canvas>小鱼 2</button>
+    <button><canvas width="25" height="14"></canvas>小鱼 3</button>
+    <button><canvas width="25" height="14"></canvas>小鱼 4</button>
+   </div>
+   <div class="trial"><canvas id="trial" width="96" height="56" aria-label="摆尾预览"></canvas><span>试游</span></div>
+   <div class="artActions">
+    <button id="clearFish">从空白画起</button><button id="defaultFish">恢复原鱼</button>
+    <button id="importFish">导入小鱼</button><button id="saveFish">导出小鱼</button>
+    <input type="file" hidden id="fishFile" accept=".json,application/json">
+   </div>
+   <div class="moreExports"><button id="savePng">存为 PNG</button><button id="saveBoard">导出开发板图案</button></div>
+  </section>
+ </div>
+ <div class="studioBottom">
+  <output id="tip" role="status" aria-live="polite"></output>
+  <button class="primary" id="releaseFish">放入鱼缸<svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+ </div>
+</dialog>

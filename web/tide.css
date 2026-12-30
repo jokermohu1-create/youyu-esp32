@@ -1,0 +1,41 @@
+#tideBox{width:min(100%,420px);margin-top:30px;font-size:13px}
+.focus #tideBox,.stage:has(#tideBox:not([hidden])) .hint{display:none}
+.stage:has(#tideBox:not([hidden])) .tank canvas{touch-action:none;cursor:crosshair}
+#skies{display:flex;gap:5px}
+#skies button{transition:transform .15s;font-size:13px;flex:1;gap:6px;font-weight:600;height:39px;color:#1f5257;background:#ffffff85;border-radius:11px;white-space:nowrap}
+#skies button:hover{background:white}
+#skies button[aria-pressed=true]{background:#143f49;color:white}
+#skies i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 1px #17374c25;flex-shrink:0}
+#skies button:nth-child(1) i{background:radial-gradient(circle at 58% 36%,#6ee8d3 1px,transparent 2px),linear-gradient(#091921 60%,#1f8d82)}
+#skies button:nth-child(2) i{background:radial-gradient(circle at 44% 35%,#fff58d 24%,transparent 28%),linear-gradient(#4fcfd7 58%,#116479 61%,#26c1a6)}
+#skies button:nth-child(3) i{background:radial-gradient(circle at 50% 63%,#fff5b6 24%,transparent 30%),linear-gradient(#ba5076,#ff974a 64%,#793d76 67%)}
+#skies button:nth-child(4) i{background:radial-gradient(circle at 62% 33%,#323465 27%,transparent 30%),radial-gradient(circle at 46% 42%,#fae8f5 33%,transparent 37%),linear-gradient(#222446,#635ca3)}
+#skies button:nth-child(5) i{background:linear-gradient(120deg,#ffc960 46%,#3c5191 52%)}
+.tideRail,.harvest,#fishInfo{display:flex;align-items:center;gap:8px}
+.tideRail{justify-content:space-between;margin-top:11px;padding-inline:1px}
+#tideHelp{display:block;color:#406569;font-size:12px;line-height:1.5;margin-top:3px}
+#pearls{display:flex;gap:3px}
+#pearls i{height:10px;width:10px;border-radius:50%;background:#9ebfb950;border:1px solid #88aca9}
+#pearls i.lit{background:radial-gradient(circle at 35% 25%,#fff8bf,#ffbe3e 66%);border-color:#b17928}
+#tally{font-size:13px;color:#164d56}
+#blooms{color:#8e4c43;font-size:12px}
+#tour{font-size:13px;background:#d6f2e8;border:1px solid #84b9b1;padding:9px 10px;color:#114e4d;gap:5px;border-radius:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tour svg{width:14px;height:14px}
+#tour[aria-pressed=true]{background:#103f4b;color:#fff}
+#tour[aria-pressed=true] svg{display:none}
+#fishInfo{border-top:1px solid #558c8438;padding-top:7px;margin-top:9px}
+#fishStats{color:#3b6068;font-size:12px}
+#hideFish{margin-left:auto;font-size:19px;width:26px}
+@media(max-width:760px){
+ #tideBox{margin-top:17px}
+ #skies button{font-size:12px;height:34px;gap:4px;padding:0 1px}
+ #skies i{width:13px;height:13px}
+ .tideRail{margin-top:7px}
+ #tideHelp{font-size:11px}
+ #tour{padding:8px 7px;font-size:12px}
+ body:has(#tideBox:not([hidden])) main{gap:8px}
+ body:has(#tideBox:not([hidden])) .controls h1{font-size:21px}
+ body:has(#tideBox:not([hidden])) .controls .desc{display:block;font-size:12px;margin:3px 0 8px}
+ body:has(#tideBox:not([hidden])) .stage{margin-bottom:0}
+}
+@media(max-width:350px){#skies i{width:10px;height:10px}#tour svg{display:none}#skies button{font-size:11px}#blooms{font-size:11px}}

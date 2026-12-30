@@ -1,0 +1,81 @@
+.topActions,.studioHead,.studioBottom,.brushes,.history,.guide,.moreExports{display:flex;align-items:center;justify-content:space-between}
+.topActions{gap:10px}
+#openStudio{font-size:14px;padding:12px 16px;background:var(--teal);color:white}
+#openStudio:hover{background:#005d58}
+body:has(#studio[open]){overflow:hidden}
+#studio{--paper:#f5faf7;box-sizing:border-box;width:min(930px,96vw);max-width:none;max-height:95vh;max-height:95svh;border:1px solid white;padding:24px 30px;background:var(--paper);color:var(--ink);box-shadow:0 23px 90px #0d38394a;border-radius:24px;overflow:auto}
+#studio::backdrop{background:#06272785;backdrop-filter:blur(8px)}
+.studioHead h2{font-size:28px}
+#discard{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)}
+.workshop{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:30px;margin:18px 0}
+.workshop section{min-width:0}
+#studio button{font-size:14px;white-space:nowrap;gap:6px;border-radius:9px}
+#studio button:disabled{opacity:.4;cursor:default}
+.brushes{gap:4px;margin-bottom:10px}
+.brushes button{height:36px;padding:0 10px}
+.brushes .history{margin-left:auto}
+#studio button:enabled:hover:not(.primary):not(.paint){background-color:#dceee8}
+#studio .brushes button[aria-pressed=true]{background:#d4eee5;color:#006157;font-weight:700}
+#studio svg{width:18px;height:18px}
+#studio canvas{border-radius:0;box-shadow:none;aspect-ratio:auto}
+#artBoard{background:#102c34;border-radius:10px!important;touch-action:none;user-select:none;outline-offset:3px}
+.guide{font-size:12px;color:var(--soft);margin:7px 1px 15px}
+#palette{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:3px}
+#palette .paint,#moreColor{width:clamp(23px,3.3vw,31px);aspect-ratio:1;border-radius:50%;border:1px solid #13374422;position:relative}
+#palette .paint[aria-pressed=true],#moreColor.chosen{outline:2px solid var(--ink);outline-offset:3px}
+#moreColor{display:flex;align-items:center;justify-content:center;background:conic-gradient(#fa6474,#fee56d,#6cd884,#50aeff,#b973e8,#fa6474);cursor:pointer}
+#moreColor:before{position:absolute;content:"+";font-size:19px;background:var(--paper);height:74%;aspect-ratio:1;border-radius:50%;line-height:1;display:grid;place-items:center}
+#picker{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#moreColor:focus-within{outline:2px solid #ed7e38;outline-offset:3px}
+.slots{display:flex;gap:7px;margin-bottom:12px}
+.slots button{flex:1;flex-direction:column;min-width:0;border:1px solid var(--line);background:#fff;padding:9px 0 7px}
+#studio .slots button{font-size:12px}
+.slots button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);color:var(--teal);background:#e7f6ef;font-weight:700}
+#studio .slots canvas{width:50px;background:transparent;cursor:pointer}
+.trial{background:black;position:relative;border-radius:11px;display:grid;place-items:center;height:145px}
+#studio #trial{width:192px;cursor:default}
+.trial span{position:absolute;left:11px;top:8px;color:#a9dcd4;font-size:12px}
+.artActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.artActions button{background:white;border:1px solid var(--line);height:40px}
+.moreExports{margin:9px 0}
+#studio .moreExports button{font-size:13px;color:var(--teal);padding:8px 5px}
+.studioBottom{gap:15px;border-top:1px solid var(--line);padding-top:18px}
+#studio #releaseFish{flex:none;gap:16px;min-height:48px;font-size:16px;padding:0 26px}
+#tip{font-size:13px;line-height:1.6;color:var(--soft)}
+#tip.error{color:#a43d1c}
+@media(max-width:880px){
+ #studio{padding:20px}.workshop{gap:20px;grid-template-columns:minmax(0,1fr) 205px}
+ .brushes button{padding:0 6px}.trial{height:120px}
+ #studio #trial{width:158px}
+ #palette{gap:8px;display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+ #palette .paint,#moreColor{width:28px}
+}
+@media(max-width:710px){
+ .brand span{display:none}.topActions{gap:6px}
+ #openStudio,.topActions .ghost{font-size:13px;padding:9px 10px;gap:5px}
+ #studio{width:min(100%,530px);padding:14px 16px;border-radius:16px;max-height:98svh}
+ .studioHead h2{font-size:22px}
+ .workshop{display:flex;flex-direction:column;gap:14px;margin:9px 0 14px}
+ .guide{margin:6px 0 10px;font-size:11px}
+ #studio .brushes button{font-size:13px;padding:0 5px;gap:3px}
+ .brushes{margin-bottom:7px;gap:1px}
+ .samples{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:9px}
+ .slots{gap:5px;margin:0}
+ .trial{height:72px}
+ #studio #trial{width:min(110px,95%)}
+ #studio .slots canvas{width:min(44px,100%)}
+ .trial span{display:none}
+ .artActions{grid-column:1/-1;grid-template-columns:1.2fr repeat(3,1fr);gap:5px;margin:0}
+ #studio .artActions button{height:36px;font-size:12px}
+ .moreExports{grid-column:1/-1;margin:0}
+ #studio .moreExports button{font-size:12px;padding:3px}
+ .studioBottom{gap:8px;padding:10px 0 0;position:sticky;bottom:0;background:var(--paper)}
+ #tip{font-size:12px}
+ #studio #releaseFish{min-height:44px;font-size:14px;gap:6px;padding:0 13px}
+}
+@media(max-width:408px){
+ .brushes [data-tool] svg,#releaseFish svg{display:none}
+ .topActions svg{display:none}
+ #studio{padding-inline:12px}
+ #palette .paint,#moreColor{width:26px}
+}

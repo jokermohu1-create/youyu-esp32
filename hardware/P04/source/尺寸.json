@@ -1,0 +1,62 @@
+{
+  "body": [
+    104,
+    106,
+    52
+  ],
+  "lcd_y": -10,
+  "pcb": [
+    79,
+    42,
+    1.6
+  ],
+  "pcb_center_x": 3.6,
+  "active_offset": [
+    -3.6,
+    0
+  ],
+  "panel": [
+    61,
+    43.5,
+    5.2
+  ],
+  "panel_center_x": 0.6,
+  "hole_pitch": [
+    68,
+    36.5
+  ],
+  "hole_center_x": 1.5,
+  "hole_d": 3.5,
+  "pin_d": 2,
+  "post_top": 43.4,
+  "plug_height": 17,
+  "glass": 50,
+  "side_gap": 0.7,
+  "window": 41,
+  "esp": [
+    57,
+    28,
+    1.6
+  ],
+  "antenna": 6,
+  "esp_end": 43.5,
+  "esp_y": 41,
+  "esp_bottom": 6.2,
+  "end_play": 0.6,
+  "wire_len": 165,
+  "wire_ends": 26.6,
+  "wire_d": 1.6,
+  "boot_offset": [
+    0.2,
+    8.8
+  ],
+  "key_free": 1,
+  "button_h": 2.5,
+  "head_gap": 1,
+  "edge_gap": 0.65,
+  "edge_lip": 1.05,
+  "soft_test": [
+    135,
+    141
+  ]
+}

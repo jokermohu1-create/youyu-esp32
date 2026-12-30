@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游屿 · 赛博鱼缸</title>
+<style>
+:root{--ink:#102f37;--soft:#46636a;--teal:#006e68;--line:#123e442b;color:var(--ink);font-family:"Microsoft YaHei UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#e0eeed;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background-image:radial-gradient(ellipse at 17% 15%,#fafdf5 0%,transparent 50%),radial-gradient(ellipse at 93% 55%,#f5faf5,transparent 60%),linear-gradient(150deg,#e6f1ed,#c6dedf)}
+button{font:inherit;color:inherit;border:none;cursor:pointer;background:transparent;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;transition:background-color .18s,transform .18s;touch-action:manipulation}
+button:hover{background:#ffffff9c}
+button:active{transform:translateY(2px)}
+button:focus-visible,canvas:focus-visible{outline:3px solid #ed7e38;outline-offset:5px}
+button:disabled{cursor:wait}
+svg{height:20px;width:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header,footer{width:min(91%,1240px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between}
+header{padding:26px 0 15px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.09em;font-size:21px}
+.brand span{border-left:1px solid var(--line);font-weight:500;padding-left:15px;font-size:14px;letter-spacing:.07em}
+.brand svg{width:46px;height:32px;stroke:none}
+.ghost{font-size:14px;padding:11px 15px;border:1px solid #194f5230;background-color:#ffffff42}
+main{width:min(92%,990px);margin:auto;display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:clamp(42px,8vw,122px);padding:38px 0 52px}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center}
+.tank{width:min(92%,48vh,416px);position:relative;isolation:isolate;padding:13px;border:1px solid #f6ffff;box-shadow:0 0 0 1px #7ba8ac77,1px 5px 3px #7499a27d,8px 9px 25px #24626b27,inset 0 0 5px #f7ffff;background:linear-gradient(135deg,#f9ffff,#96b7b7 16%,#fff 25%,#98b9c2 52%,#ecffff 68%,#85a7ad 90%,white);border-radius:13px 13px 6px 6px}
+.tank:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(129deg,#fffffff0,#ffffff0d 12%,transparent 32%,transparent 75%,#bbfffd12 76%,transparent 92%);border-radius:inherit}
+canvas{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated;cursor:crosshair;background:black;border-radius:4px;box-shadow:0 0 0 2px #1a333b,0 0 0 4px #ceefec;touch-action:manipulation}
+.base{display:flex;position:relative;justify-content:center;align-items:center;width:min(100%,53vh,455px);height:74px;margin-top:-3px;border-radius:9px 9px 16px 16px;background:linear-gradient(90deg,#92a7aa,#e5efef 3%,#f5f7f4 12%,#e9eeeb 77%,#c9d6d7 94%,#98a8ac 99%,#b7c4c6);box-shadow:inset 0 4px 3px #fff,0 4px 0 #839b9b,0 8px 0 -1px #376067,0 23px 21px -8px #102d3661,12px 34px 28px -9px #56818b56}
+.base:after{content:"";position:absolute;bottom:11px;left:8%;right:8%;height:1px;background:#2637420b}
+#key{width:40px;height:40px;border-radius:50%;background:linear-gradient(#e1eaea,#fff);box-shadow:0 0 0 1px #94a7a9,0 2px 0 2px #819899,0 4px 5px 1px #64757a6e,inset 0 3px 4px white;touch-action:none;user-select:none;-webkit-user-select:none}
+#key:after{content:"";width:6px;height:6px;background:#20aa8c;box-shadow:0 0 6px #21cb96;border-radius:50%}
+#key.down{transform:translateY(3px);box-shadow:0 0 0 2px #637e7f,inset 0 2px 3px #9eb0b1}
+#key.down:after{background:#ed8024}
+.hint{margin:37px 0 0;font-size:13px;color:var(--soft);letter-spacing:.04em;text-align:center}
+.controls{max-width:416px;min-width:0}
+h1,h2{font-size:clamp(38px,4.2vw,58px);font-weight:700;margin:0;letter-spacing:.035em;line-height:1.25}
+p{line-height:1.8}
+.desc{color:var(--soft);margin:13px 0 30px;font-size:15px;min-height:54px}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:25px}
+.scenes button{position:relative;flex-direction:column;gap:9px;background:#ffffff66;box-shadow:inset 0 0 0 1px #295e641a;border-radius:16px;font-weight:500;font-size:14px;padding:15px 0 13px}
+.scenes button:hover{background:#ffffffd6}
+.scenes button[aria-pressed=true]{background:#f9fffdd9;box-shadow:inset 0 0 0 2px var(--teal);color:var(--teal);font-weight:700}
+.scenes svg{width:46px;height:36px;stroke:none;shape-rendering:crispEdges}
+.actions{display:flex;gap:12px}
+.primary{flex:1;background:var(--teal);color:white;min-height:54px;min-width:0;font-weight:600;letter-spacing:.08em}
+.primary:hover{background:#035a58}
+.square{width:54px;height:54px;border:1px solid var(--line);background:#ffffff52}
+.meta{display:flex;align-items:center;justify-content:space-between;margin:25px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft);min-height:44px}
+.meta span:before{content:"";display:inline-block;vertical-align:2px;background:#289b78;width:7px;height:7px;border-radius:50%;margin-right:8px}
+#msg{font-size:13px;font-weight:500;color:#06645e}
+#auto{accent-color:var(--teal);vertical-align:middle}
+#cal h2{font-size:36px}
+#cal .desc{margin-bottom:16px}
+#cal .option{display:flex;width:100%;justify-content:space-between;min-height:46px;padding:0 12px;border-bottom:1px solid var(--line);border-radius:4px}
+#cal b{color:var(--teal);font-size:14px}
+#cal .actions{margin-top:22px}
+footer{padding:15px 0 23px;color:var(--soft);font-size:12px;letter-spacing:.04em}
+#exit{display:none}
+body.focus{background:black}
+.focus header,.focus footer,.focus .controls,.focus .base,.focus .hint,.focus .tank:before{display:none}
+.focus main,.focus .stage,.focus .tank{margin:auto;padding:0;border:none;background:none;box-shadow:none;display:block;width:min(100vw,100svh)}
+.focus canvas{box-shadow:none;border-radius:0}
+.focus #exit{display:flex;position:fixed;top:14px;right:14px;color:white;background:#142e31a3;padding:12px;opacity:.55}
+.focus #exit:hover{opacity:1}
+@media(max-height:700px) and (min-width:761px){header{padding-top:12px}main{padding:16px 0}.hint{margin-top:25px}footer{padding-bottom:14px} .base{height:62px}}
+@media(max-width:760px){header{padding:15px 0}.brand{font-size:18px;gap:9px}.brand svg{width:36px}.brand span{font-size:13px;padding-left:9px}.ghost{font-size:13px;padding:9px 10px}
+main{width:min(90%,410px);display:flex;flex-direction:column;gap:21px;padding:11px 0 16px}.stage,.controls{width:100%}.tank{width:min(78%,34svh);padding:9px}.base{height:49px;width:min(86%,38svh)}#key{width:29px;height:29px}.hint{font-size:12px;margin-top:24px}.desc{margin:6px 0 13px;min-height:0;font-size:13px}h1,#cal h2{font-size:29px}.scenes{gap:7px;margin-bottom:12px}.scenes button{font-size:13px;padding:9px 0;gap:5px}.scenes svg{height:28px}.meta{margin-top:12px;padding-top:8px;min-height:30px}.primary{min-height:47px}.square{width:47px;height:47px}footer{font-size:11px;padding-top:5px}.focus main{gap:0}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+/* studio.css */
+.scenes{gap:8px;margin-bottom:18px}
+.scenes button{padding:10px 0;gap:5px;font-size:14px}
+.scenes svg{height:32px}
+.controls .desc{margin:10px 0 18px;min-height:50px}
+.controls h1{font-size:clamp(31px,3.8vw,47px);letter-spacing:.01em}
+#shredBox,#timerBox,#weatherBox{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+#shredBox input,select,.smallBtn{color:var(--ink);background:#fbfffc;border:1px solid #18454540;font:inherit;font-size:14px;padding:11px;border-radius:10px;min-width:0}
+#shredBox input{flex:1}
+#weatherBox select{flex:1}
+#weatherBox label,#quietWrap{font-size:13px;color:var(--soft)}
+#clockRead{font:600 15px ui-monospace,Consolas,monospace;flex:1;min-width:118px}
+#timerBox .smallBtn{font-size:13px;padding:9px}
+#timerBox button:disabled{opacity:.48;cursor:default}
+#quietWrap input{accent-color:var(--teal);vertical-align:middle}
+.meta{margin-top:15px;gap:6px;flex-wrap:wrap}
+#gardenBadge{font-size:13px;color:var(--teal);font-variant-numeric:tabular-nums;gap:5px}
+#gardenBadge:before{content:'';display:inline-block;width:9px;height:12px;background:#219f72;border-radius:100% 0 100% 0}
+#msg:empty{display:none}
+@media(max-width:760px){
+ .controls .desc{font-size:13px;margin:6px 0 11px;min-height:0}
+ .controls h1{font-size:27px}
+ .scenes{margin-bottom:12px;gap:6px}
+ .scenes button{font-size:13px;padding:7px 0;gap:5px}
+ .scenes svg{height:25px}
+ .hint{margin-top:18px}
+ main{gap:16px}
+ .tank{width:min(78%,31svh)}
+ .base{width:min(86%,35svh)}
+ #shredBox input{width:135px;font-size:16px;padding:9px}
+ #timerBox{gap:6px}
+ #timerBox .smallBtn{padding:9px 7px}
+ #clockRead{font-size:13px}
+}
+/* reef.css */
+/* tide.css */
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 46 32" aria-hidden="true"><path fill="#006e68" d="M1 8h5v4h5v-3h5V5h15v4h6v4h5v8h-5v4h-6v3H16v-3h-5v-4H6v4H1z"/><path fill="#effcf6" d="M31 12h4v5h-4z"/><path fill="#e98b4e" d="M39 1h5v5h-5z"/></svg>游屿<span>赛博鱼缸</span></div>
+ <nav class="topActions">
+ <button id="openStudio" disabled aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M14 5l5 5M4 15L16 3a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 21h7"/></svg>画一条鱼</button>
+ <button id="toggle" class="ghost" aria-expanded="false" aria-controls="cal"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4m0 8v4h-5M8 20H3v-4M12 8v8M8 12h8"/></svg><span>画面校准</span></button>
+ </nav>
+</header>
+<main>
+ <div class="stage">
+  <div class="tank"><canvas width="240" height="240" aria-label="实时画面，点击触发当前场景动作"></canvas></div>
+  <div class="base"><button id="key" aria-label="模拟实体按键，短按切换，长按互动" title="短按切换场景，长按 0.8 秒互动"></button></div>
+  <!-- tide -->
+  <p class="hint" id="hint">底座按钮　短按切换 · 长按互动</p>
+ </div>
+ <section class="controls">
+  <div id="normal">
+   <h1 id="name">浅海鱼缸</h1>
+   <p class="desc" id="desc">点一下水面，看看哪条鱼先游过来。</p>
+   <div class="scenes" role="group" aria-label="选择场景">
+    <button aria-pressed="true"><svg viewBox="0 0 46 36"><path fill="#ea682e" d="M2 9h4v3h4v3h4V9h6V5h9v4h7v4h5v4h3v6h-5v3h-8v4H18v-4h-5v-4H9v3H5v3H2z"/><path fill="#ffb341" d="M12 15h5v-4h14v3h7v8h-9v4H16v-4h-4z"/><path fill="#fff6da" d="M20 10h5v9h-4v6h-5v-7h4zM30 14h7v9h-7z"/><path fill="#302e26" d="M33 15h4v4h-4z"/></svg>鱼缸</button>
+    <button aria-pressed="false"><svg viewBox="0 0 46 36"><path fill="#127b82" d="M16 2h14v3h5v5h4v16h-4v4h-5v4H16v-4h-5v-4H7V10h4V5h5z"/><path fill="#aff6de" d="M16 7h14v3h4v16h-5v3H17v-3h-5V10h4z"/><path fill="#094a59" d="M21 10h4v8h6v4H21z"/></svg>时钟</button>
+    <button aria-pressed="false"><svg viewBox="0 0 46 36"><path fill="#c3537c" d="M21 1h4v9h-4zM11 7h4v4h4v4h-4v-4h-4zM27 11h4V7h4v4h-4v4h-4zM6 18h9v4H6zM31 18h9v4h-9zM21 25h4v9h-4z"/><path fill="#f19727" d="M20 16h6v7h-6zM9 29h5v-5h4v5h-4v4H9zM28 24h4v4h5v5h-5v-5h-4zM4 3h4v4H4zM38 2h4v4h-4z"/></svg>烟花</button>
+    <button aria-pressed="false"><svg viewBox="0 0 46 36"><path fill="#995331" d="M19 9h4v8h9v3h-9v7h-5V16H9v-4h10zM10 25h26v5h-4v4H14v-4h-4z"/><path fill="#218663" d="M5 10h11v6H2v-3h3zM14 4h6V1h10v3h5v5H14zM29 13h10v3h4v5H27v-5h2z"/><path fill="#8ebe59" d="M9 8h9v4H9zM20 1h10v4H20zM32 13h7v4h-7z"/><path fill="#d98246" d="M10 25h26v3H10z"/></svg>盆栽</button>
+    <button aria-pressed="false" title="带薪摸鱼"><svg viewBox="0 0 46 36"><path fill="#228676" d="M2 30V16h4v6h4v-9h4v16h24v-9h4v14H2z"/><path fill="#7195d6" d="M6 10h6v4h4v-4h15v4h6v4h3v5h-6v3H16v-5h-4v3H6z"/><path fill="#183648" d="M28 18h6v3h-6z"/><path fill="#4174b0" d="M21 2h7v2h-2v2h-2v1h4v2h-8V6h3V4h-2zM33 0h10v3h-3v3h-3v2h6v3H33V8h2V5h3V3h-5z"/></svg>摸鱼</button>
+    <button aria-pressed="false" title="烦恼粉碎机"><svg viewBox="0 0 46 36"><path fill="#ad6592" d="M4 9h38v22H4z"/><path fill="#f39bb0" d="M4 9h38v3h-4v3h-4v3h-5v3h-5v3h-4v-3h-5v-3h-4v-3H7v-3H4z"/><path fill="#ffeed1" d="M8 9h30v3h-5v3h-5v3h-9v-3h-6v-3H8z"/><path fill="#fc596e" d="M17 17h5v2h2v-2h5v6h-3v3h-6v-3h-3z"/><path fill="#ef8433" d="M3 2h4v4H3zM36 1h6v5h-6z"/></svg>粉碎机</button>
+    <button aria-pressed="false" title="植物番茄钟"><svg viewBox="0 0 46 36"><path fill="#28845a" d="M21 6h4v17h-4zM9 7h7v4h5v6h-7v-4H9zM25 4h6V1h7v6h-4v4h-9z"/><path fill="#ff6950" d="M10 19h5v-4h16v4h5v11h-5v4H14v-4h-4z"/><path fill="#8bbd4f" d="M17 13h13v4h-4v3h-6v-3h-3z"/><path fill="#fff2c5" d="M15 21h4v5h-4z"/></svg>番茄钟</button>
+    <button aria-pressed="false" title="方寸天气"><svg viewBox="0 0 46 36"><path fill="#ffba3f" d="M22 5h4V1h9v4h5v4h3v8h-4v4H22z"/><path fill="#6196c8" d="M4 16h5v-5h5V8h11v4h5v5h6v8H4z"/><path fill="#b0e2f4" d="M4 16h5v-5h5V8h11v4h5v5h6v4H4z"/><path fill="#247aa0" d="M10 27h4v6h-4zM20 29h4v6h-4zM30 27h4v6h-4z"/></svg>天气</button>
+   </div>
+   <div id="school" hidden>
+    <div class="fishLine"><span>数量</span><div id="fishCount" role="group" aria-label="鱼的数量"></div></div>
+    <div class="fishLine"><span>画风</span><div id="fishStyle" class="species" role="group" aria-label="鱼群画风"></div></div>
+    <div class="fishLine"><span>缸底</span><div id="fishBed" class="species" role="group" aria-label="海底伙伴"></div></div>
+    <label id="showArtWrap" hidden><input id="showArt" type="checkbox"> 显示我的手绘鱼<span id="artSummary"></span></label>
+   </div>
+   <div id="shredBox" hidden>
+    <input id="worry" aria-label="写下烦恼，最多六个字" placeholder="写下烦恼，最多六字" maxlength="6" autocomplete="off" spellcheck="false">
+    <select id="effect" aria-label="粉碎方式"><option>烟花爆破</option><option>小鱼吃掉</option><option>黑洞吞噬</option><option>随风消散</option><option>气泡带走</option></select>
+   </div>
+   <div id="timerBox" hidden>
+    <span id="clockRead"></span><button id="demo" class="smallBtn">30 秒试种</button><button class="smallBtn" id="clearTimer">重置</button>
+   </div>
+   <div id="weatherBox" hidden><label for="weather">选择风景</label>
+    <select id="weather"><option>江南细雨</option><option>漫天飞雪</option><option>樱花飘落</option><option>萤火之森</option><option>秋日落叶</option><option>夏日海滩</option><option>星空银河</option></select>
+   </div>
+   <div class="actions">
+    <button id="act" class="primary">投喂</button>
+    <button class="square" id="pause" aria-label="暂停" title="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+    <button class="square" id="expand" aria-label="纯黑全屏预览" title="纯黑全屏预览"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+   </div>
+   <div class="meta"><span id="status">本机离线预览</span><button id="gardenBadge" hidden title="回到番茄钟"></button><label hidden id="quietWrap"><input id="quiet" type="checkbox"> 偶遇小剧场</label><label hidden id="autoWrap"><input type="checkbox" id="auto" checked> 自动燃放</label><output id="msg" aria-live="polite"></output></div>
+  </div>
+  <div id="cal" hidden>
+   <h2>画面校准</h2><p class="desc">从棱镜正面观察，调到红角在左上、箭头向右、数字读作 12:34。设置会应用到全部场景。</p>
+   <button class="option" id="rot">顺时针旋转 90°<b>0°</b></button>
+   <button class="option" id="mx">水平镜像<b>关</b></button>
+   <button class="option" id="my">垂直镜像<b>关</b></button>
+   <div class="actions"><button class="ghost" id="reset">恢复正向</button><button class="primary" id="apply">返回场景</button><button class="square" id="chartFull" aria-label="全屏校准" title="全屏校准"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></div>
+  </div>
+ </section>
+</main>
+<button id="exit" aria-label="退出全屏"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+<footer><span>ILI9341　·　中心画面 240 × 240</span><span>空格键可模拟底座按钮</span></footer>
+<!-- studio -->
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=document.querySelector('.tank canvas');
+const ctx=canvas.getContext('2d',{alpha:false}), image=ctx.createImageData(240,240);
+const modes=[...document.querySelectorAll('.scenes button')];
+const names=['浅海鱼缸','潮汐时钟','夜空烟花','松间小景','带薪摸鱼','烦恼粉碎机','植物番茄钟','方寸天气'];
+const desc=['挑几条鱼，给缸底添个邻居。点水面就能投喂。','跟随当前设备的时间。切换详情查看日期和秒数。','放一束烟花。连续点几下，让它们一起绽放。','给小树浇水，等水滴落完再浇下一次。看看枝头会开出几朵花。','','写下几个字，选一种方式送走它。不留记录，留空也能试。','专注 25 分钟，种出一朵花，再休息 5 分钟。换个场景，花也会继续长。','在玻璃里养一场雨，或等一颗流星。七种风景都可以离线播放。'];
+const actions=['投喂小鱼','显示日期和秒','放烟花','给盆栽浇水','下一幕','送走烦恼','开始专注','下一种天气'];
+let api, config=-1, paused=matchMedia('(prefers-reduced-motion: reduce)').matches, editing=false;
+let last=performance.now(), holding=false, holdingSince=0, noticeTimer;
+function notice(s){clearTimeout(noticeTimer);$('msg').textContent=s;noticeTimer=setTimeout(()=>$('msg').textContent='',2000)}
+/* reef.js */
+/* desk.js */
+/* tide.js */
+function update(){
+ const value=api.settings(), scene=api.currentScene();
+ if(config!==value){
+   if(config>=0 && (config&1072)!==(value&1072)) {notice('');$('worry').value='';}
+   config=value;
+   try{localStorage.setItem('reef-v1',String(value))}catch{}
+   $('name').textContent=names[scene];$('desc').textContent=desc[scene];
+   modes.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===scene)));
+   $('act').textContent=scene===1 && (value&512)?'只显示时分':actions[scene];
+   for(const [id,n] of [['shredBox',5],['timerBox',6],['weatherBox',7],['quietWrap',0]])$(id).hidden=scene!==n;
+   $('quiet').checked=!(value&16384);$('weather').selectedIndex=(value>>11)&7;
+   $('pause').hidden=scene===6;
+   $('autoWrap').hidden=scene!==2;$('auto').checked=!(value&256);
+   for(let [id,label] of [['rot',(value&3)*90+'°'],['mx',value&4?'开':'关'],['my',value&8?'开':'关']])
+     $(id).querySelector('b').textContent=label;
+ }
+ updateSchool(scene);updateDesk(scene);updateTide(scene);
+}
+function readFrame(addr,target){
+ const src=new Uint16Array(api.memory.buffer,addr,57600),dst=target.data;
+ for(let y=0,j=0;y<target.height;y++)for(let x=0;x<target.width;x++,j+=4) {
+   const p=src[y*240+x];dst[j]=(p>>11)*255/31;dst[j+1]=((p>>5)&63)*255/63;dst[j+2]=(p&31)*255/31;dst[j+3]=255;
+ }
+}
+function draw(ms=0){
+ if(!api)return;
+ if([0,1,4].includes(api.currentScene())){
+   const now=new Date();
+   api.syncTime(now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds());
+   if(api.currentScene()===1)ms=0;
+ }
+ tickFocus();readFrame(api.pageFrame(ms),image);
+ ctx.putImageData(image,0,0);update();
+}
+function pause(value) {
+ paused=value;last=performance.now();
+ $('pause').title=value?'继续':'暂停';$('pause').setAttribute('aria-label',$('pause').title);
+ $('pause').querySelector('path').setAttribute('d',value?'M8 5l10 7-10 7z':'M8 5v14M16 5v14');
+ $('status').textContent=value?'已暂停':'本机离线预览';draw();
+}
+function interact(pos=120) {
+ if(!api||editing)return;
+ if(paused)pause(false);
+ const scene=api.currentScene();
+ tickFocus();
+ if(scene===5){sendAway();return;}
+ if(scene===6 && api.phase()===5 && api.demoMode())api.resetFocus(0);
+ api.action(pos);draw();
+ if(scene===6)saveFocus();
+ if(scene<4 && scene!==2)notice(['已投下饲料','已切换表盘','','已浇水'][scene]);
+}
+function chart(active){
+ if(!api)return;
+ editing=active;api.setChart(+active);
+ $('normal').hidden=active;$('cal').hidden=!active;$('toggle').setAttribute('aria-expanded',String(active));
+ $('toggle').querySelector('span').textContent=active?'结束校准':'画面校准';
+ $('hint').textContent=active?'底座按钮　短按返回 · 长按水平镜像':'底座按钮　短按切换 · 长按互动';draw();
+}
+function press(){
+ if(holding||!api)return;
+ tickFocus();
+ holding=true;holdingSince=performance.now();
+ api.sampleKey(1,holdingSince);$('key').classList.add('down');
+ if(paused)pause(false);
+}
+function release(){
+ if(!holding)return;
+ const now=performance.now(), duration=now-holdingSince;
+ holding=false;$('key').classList.remove('down');
+ tickFocus();
+ // Deliver a complete debounced pulse even for a very short click.
+ api.sampleKey(1,Math.max(holdingSince+26,now));
+ api.sampleKey(0,Math.max(holdingSince+26,now));
+ api.sampleKey(0,Math.max(holdingSince+26,now)+26);
+ if(editing && duration<800) chart(false);
+ if(api.currentScene()===6)saveFocus();
+ draw();
+}
+function focusView(enabled){
+ document.body.classList.toggle('focus',enabled);
+ if(enabled) document.documentElement.requestFullscreen?.().catch(()=>{});
+ else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+}
+$('expand').onclick=$('chartFull').onclick=()=>focusView(true);$('exit').onclick=()=>focusView(false);
+document.onfullscreenchange=()=>{if(!document.fullscreenElement)focusView(false)};
+$('key').onpointerdown=e=>{if(e.button===0){$('key').setPointerCapture(e.pointerId);press()}};
+$('key').onpointerup=$('key').onpointercancel=release;
+$('key').onclick=e=>{if(!e.detail && !holding){press();release()}};
+$('key').oncontextmenu=e=>e.preventDefault();
+window.onblur=release;
+window.onkeydown=e=>{
+ if($('studio').open || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+ if(e.key==='Escape'){if(document.body.classList.contains('focus'))focusView(false);else if(editing)chart(false)}
+ if(e.code==='Space' && e.target.id!=='auto'){e.preventDefault();if(!e.repeat)press()}
+};
+window.onkeyup=e=>{if(e.code==='Space'&&holding){e.preventDefault();release()}};
+$('act').onclick=()=>interact();$('pause').onclick=()=>pause(!paused);
+canvas.onclick=e=>{if(!e.detail && !e.pointerType)interact()};
+modes.forEach((btn,i)=>btn.onclick=()=>{api.selectScene(i);pause(false)});
+$('auto').onchange=()=>{api.setAuto(+$('auto').checked);draw()};
+$('toggle').onclick=()=>chart(!editing);$('apply').onclick=()=>chart(false);
+for(let [key,transform] of [['rot',v=>(v&12)|((v+1)&3)],['mx',v=>v^4],['my',v=>v^8],['reset',()=>0]])
+ $(key).onclick=()=>{api.configure(transform(config));draw()};
+function animate(now){
+ if(holding){tickFocus();api.sampleKey(1,performance.now())}
+ if(now-last>=49){
+   tickFocus();
+   if($('studio').open) trialFrame(now);
+   else if(!paused) draw(Math.round(now-last));
+   last=now;
+ }
+ requestAnimationFrame(animate)
+}
+/* studio.js */
+async function start(){
+ const bytes=Uint8Array.from(atob('__REEF_WASM__'),c=>c.charCodeAt(0));
+ const module=await WebAssembly.instantiate(bytes);api=module.instance.exports;
+ try{const saved=Number(localStorage.getItem('reef-v1'));if(Number.isInteger(saved)&&saved>=0&&saved<=32767)api.restore(saved)}catch{}
+ initDesk();initSchool();initStudio();initTide();pause(paused);requestAnimationFrame(animate);
+}
+start().catch(error=>{console.error(error);$('status').textContent='预览加载失败，请用新版 Edge 或 Chrome 打开离线文件。'});
+</script>
+</body>
+</html>

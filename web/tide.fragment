@@ -1,0 +1,13 @@
+  <section id="tideBox" aria-label="潮汐海湾" hidden>
+   <div id="skies" role="group" aria-label="光影">
+    <button><i></i>原景</button><button><i></i>晴礁</button><button><i></i>晚霞</button><button><i></i>月海</button><button><i></i>随时间</button>
+   </div>
+   <div class="tideRail">
+    <div>
+     <div class="harvest"><span id="pearls" aria-hidden="true"><i></i><i></i><i></i></span><b id="tally"></b><span id="blooms"></span></div>
+     <span id="tideHelp">每喂成一批，点亮一颗珍珠</span>
+    </div>
+    <button id="tour" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M6 4L16 10 6 16Z" fill="currentColor"/></svg><span>演示 36 秒</span></button>
+   </div>
+   <div id="fishInfo" hidden><b id="fishTitle"></b><span id="fishStats"></span><button aria-label="关闭小鱼名片" id="hideFish">×</button></div>
+  </section>
